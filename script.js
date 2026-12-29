@@ -39,8 +39,10 @@
   // Each cell: [type, initialRot, fixed?, customMask?, portalId?]
   const LEVELS = [
     {
-      name: "Sector I — Intake Relay",
+      name: "Sector I — Tutorial",
       size: 4,
+      targetWheelStep: 1,
+      tutorialHint: "TUTORIAL: Click the outer Star Wheel ring (or press E) to align with the target marker!",
       grid: [
         [["source", 0, true, E], ["straight", 0], ["corner", 0], ["empty", 0, true]],
         [["empty", 0, true], ["empty", 0, true], ["straight", 1], ["empty", 0, true]],
@@ -225,6 +227,10 @@
     moves = 0;
     won = false;
     skyPortalOpen = 0;
+    wheelStep = 0;
+    wheelTargetAngle = 0;
+    wheelAnimAngle = 0;
+    initWheelStars();
     particles = [];
     victoryOverlay.classList.add("hidden");
 
@@ -820,6 +826,27 @@
     }
 
     updateAndDrawParticles();
+
+    const hint = LEVELS[currentLevelIdx].tutorialHint;
+    if (hint && !won) {
+      ctx.save();
+      ctx.font = "600 13px 'Segoe UI', system-ui, sans-serif";
+      ctx.textAlign = "center";
+      const tw = ctx.measureText(hint).width + 28;
+      const bx = rect.width / 2 - tw / 2;
+      const by = rect.height - 40;
+      ctx.fillStyle = "rgba(10, 15, 31, 0.88)";
+      ctx.strokeStyle = "rgba(0, 245, 212, 0.5)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect(bx, by, tw, 28, 999);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#00f5d4";
+      ctx.fillText(hint, rect.width / 2, by + 18);
+      ctx.restore();
+    }
+
     requestAnimationFrame(render);
   }
 
