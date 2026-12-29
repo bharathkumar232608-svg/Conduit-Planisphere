@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conduit Planisphere</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hud-bar">
+      <div class="brand">
+        <span class="brand-glyph" aria-hidden="true">✦</span>
+        <div>
+          <h1>Conduit Planisphere</h1>
+          <p class="subtitle">Substation Sector-9 · Route power through glowing conduits &amp; portals</p>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-pill">
+          <span class="stat-label">Sector</span>
+          <span id="level-display" class="stat-value">1 / 6</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Moves</span>
+          <span id="moves-display" class="stat-value">0</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Powered</span>
+          <span id="powered-display" class="stat-value">0 / 0</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Pattern</span>
+          <span id="pattern-display" class="stat-value">Matched</span>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btn-menu" class="btn btn-ghost" title="Main Menu">Menu</button>
+        <button id="btn-prev" class="btn btn-ghost" title="Previous Sector">◀</button>
+        <button id="btn-reset" class="btn btn-ghost" title="Reset Sector (R)">Reset</button>
+        <button id="btn-sound" class="btn btn-ghost" title="Toggle Sound (M)">Sound: On</button>
+        <button id="btn-help" class="btn btn-ghost" title="Instructions">?</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="game-canvas" aria-label="Conduit Planisphere Game Board"></canvas>
+
+      <div id="main-menu" class="overlay" role="dialog" aria-modal="true">
+        <div class="overlay-card menu-card">
+          <div class="menu-badge">SUBSTATION SECTOR-9</div>
+          <div class="overlay-glyph">⚡</div>
+          <h2 class="menu-title">Conduit Planisphere</h2>
+          <p class="menu-subtitle">Route high-voltage energy through glowing conduits &amp; quantum portals</p>
+          <div class="menu-buttons">
+            <button id="btn-menu-start" class="btn btn-primary btn-lg">Start Game</button>
+            <button id="btn-menu-levels" class="btn btn-ghost btn-lg">Select Sector</button>
+            <button id="btn-menu-instructions" class="btn btn-ghost btn-lg">Instructions</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="levels-overlay" class="overlay hidden" role="dialog" aria-modal="true">
+        <div class="overlay-card levels-card">
+          <h2>Select Sector</h2>
+          <p>Choose a substation sector to energize</p>
+          <div id="levels-grid" class="levels-grid"></div>
+          <div class="overlay-actions">
+            <button id="btn-close-levels" class="btn btn-ghost">Back</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="victory-overlay" class="overlay hidden" role="dialog" aria-modal="true">
+        <div class="overlay-card">
+          <div class="overlay-glyph">✧</div>
+          <h2 id="victory-title">Sector Energized</h2>
+          <p id="victory-stats">Completed in 0 moves</p>
+          <div class="overlay-actions">
+            <button id="btn-replay" class="btn btn-ghost">Replay</button>
+            <button id="btn-next" class="btn btn-primary">Next Sector ▶</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="help-overlay" class="overlay hidden" role="dialog" aria-modal="true">
+        <div class="overlay-card">
+          <h2>How to Play</h2>
+          <ul class="help-list">
+            <li><strong>Click / Tap</strong> a conduit tile to rotate it 90° clockwise.</li>
+            <li><strong>Right-Click</strong> (or Shift+Click) to rotate counter-clockwise.</li>
+            <li>Route energy from glowing <strong>Reactor Cores</strong> (cyan/blue) to all <strong>Substation Terminals</strong>.</li>
+            <li><strong>Energy Portals</strong> (swirling purple/cyan rings) teleport power to their matching portal.</li>
+            <li>Shortcuts: <code>R</code> to reset, <code>M</code> to mute sound.</li>
+          </ul>
+          <div class="overlay-actions">
+            <button id="btn-close-help" class="btn btn-primary">Got It</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
