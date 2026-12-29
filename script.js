@@ -556,6 +556,41 @@
     ctx.fill();
     ctx.restore();
 
+    // Glowing plasma conduit paths between Star Wheel & Substation Cores/Terminals
+    const totalPx = gridSize * cellSize;
+    const boardCx = boardOriginX + totalPx / 2;
+    const boardCy = boardOriginY + totalPx / 2;
+    const patternOk = isPatternMatched();
+
+    for (let r = 0; r < gridSize; r++) {
+      for (let c = 0; c < gridSize; c++) {
+        const cell = board[r][c];
+        if (cell.type !== "source" && cell.type !== "anchor") continue;
+
+        const tx = boardOriginX + (c + 0.5) * cellSize;
+        const ty = boardOriginY + (r + 0.5) * cellSize;
+        const angle = Math.atan2(ty - boardCy, tx - boardCx);
+        const sx = boardCx + Math.cos(angle) * (wheelR - 7);
+        const sy = boardCy + Math.sin(angle) * (wheelR - 7);
+
+        const active = cell.powered && patternOk;
+        ctx.save();
+        ctx.lineWidth = active ? 2.6 : 1.4;
+        ctx.strokeStyle = active ? "rgba(0, 245, 212, 0.72)" : "rgba(157, 78, 221, 0.22)";
+        if (active) {
+          ctx.shadowColor = "#3a86ff";
+          ctx.shadowBlur = 12;
+          ctx.setLineDash([8, 6]);
+          ctx.lineDashOffset = -time * 0.04;
+        }
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(tx, ty);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
     // Drifting underground blue/purple/cyan fog
     for (const f of fogClouds) {
       f.x += f.vx;
