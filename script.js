@@ -180,6 +180,7 @@
   let wheelStep = 0;
   let wheelTargetAngle = 0;
   let wheelAnimAngle = 0;
+  let skyPortalOpen = 0;
 
   // Layout metrics
   let boardOriginX = 0;
@@ -223,6 +224,7 @@
     gridSize = lvl.size;
     moves = 0;
     won = false;
+    skyPortalOpen = 0;
     particles = [];
     victoryOverlay.classList.add("hidden");
 
@@ -315,7 +317,7 @@
 
     poweredDisplay.textContent = `${poweredAnchors} / ${totalAnchors}`;
 
-    if (totalAnchors > 0 && poweredAnchors === totalAnchors && !won) {
+    if (totalAnchors > 0 && poweredAnchors === totalAnchors && isPatternMatched() && !won) {
       won = true;
       spawnVictoryParticles();
       playVictoryChime();
@@ -323,7 +325,7 @@
       victoryStats.textContent = `Completed in ${moves} move${moves === 1 ? "" : "s"}`;
       setTimeout(() => {
         if (won) victoryOverlay.classList.remove("hidden");
-      }, 450);
+      }, 900);
     }
   }
 
@@ -761,11 +763,55 @@
     }
   }
 
+  function drawSkyPortal(w, time) {
+    skyPortalOpen += ((won ? 1 : 0) - skyPortalOpen) * 0.08;
+    if (skyPortalOpen < 0.01) return;
+
+    const px = w / 2;
+    const py = Math.max(46, boardOriginY * 0.48);
+    const maxR = Math.min(44, Math.max(26, boardOriginY * 0.36));
+    const r = maxR * skyPortalOpen;
+
+    ctx.save();
+    ctx.translate(px, py);
+
+    // Outer cyan/purple aura
+    const grad = ctx.createRadialGradient(0, 0, r * 0.15, 0, 0, r * 1.4);
+    grad.addColorStop(0, "rgba(0, 245, 212, 0.85)");
+    grad.addColorStop(0.5, "rgba(157, 78, 221, 0.45)");
+    grad.addColorStop(1, "rgba(58, 134, 255, 0)");
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 1.4, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Swirling portal rings
+    ctx.rotate(time * 0.004);
+    ctx.strokeStyle = "#00f5d4";
+    ctx.lineWidth = 2.5 * skyPortalOpen;
+    ctx.shadowColor = "#00f5d4";
+    ctx.shadowBlur = 18;
+    ctx.setLineDash([10, 6]);
+    ctx.beginPath();
+    ctx.arc(0, 0, r, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.rotate(-time * 0.007);
+    ctx.strokeStyle = "#9d4edd";
+    ctx.lineWidth = 2 * skyPortalOpen;
+    ctx.setLineDash([6, 5]);
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.65, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+  }
+
   function render(time) {
     const rect = canvas.getBoundingClientRect();
     ctx.clearRect(0, 0, rect.width, rect.height);
 
     drawBackground(rect.width, rect.height, time);
+    drawSkyPortal(rect.width, time);
 
     for (let r = 0; r < gridSize; r++) {
       for (let c = 0; c < gridSize; c++) {
